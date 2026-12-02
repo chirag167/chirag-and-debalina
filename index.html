@@ -248,7 +248,13 @@ main > .panel, main > .count {
 .grouped .ceremony+.ceremony,.grouped .ceremony+.ceremony::before{margin-block:6px}
 .function.grouped .day{margin-bottom:10px}
 .instantScene{--print:min(45vw,21vh,185px);width:100%;margin:14px auto 0;display:grid;justify-items:center}
-.instantCamera{position:relative;width:calc(var(--print) + 16px);height:54px;border:1px solid #b69b65;border-radius:12px 12px 6px 6px;background:linear-gradient(#f5ecd9 0 36%,#3f5449 37% 83%,#24372d 84%);box-shadow:0 3px 8px #18281d66;z-index:1}
+.function.e3 { --camera-body: #91374a; }
+.function.e4 { --camera-body: #725381; }
+.function.e5 { --camera-body: #ad4e39; }
+.function.e6 { --camera-body: #77603d; }
+.function.e7 { --camera-body: #a46217; }
+.function.e8 { --camera-body: #72273b; }
+.instantCamera{position:relative;width:calc(var(--print) + 16px);height:54px;border:1px solid #b69b65;border-radius:12px 12px 6px 6px;background:linear-gradient(#f5ecd9 0 36%,var(--camera-body, #3f5449) 37% 83%,#24372d 84%);box-shadow:0 3px 8px #18281d66;z-index:1}
 .instantCamera::before{content:"";position:absolute;width:32px;height:32px;left:50%;top:3px;transform:translateX(-50%);border-radius:50%;border:4px solid #c9b992;background:radial-gradient(circle at 36% 31%,#d9efde 0 5%,#365055 12%,#111b23 42%,#607076 47%,#202d2a 56%)}
 .instantCamera::after{content:"";position:absolute;bottom:2px;left:5px;right:5px;height:4px;background:#101910;border-radius:3px}
 .instantCamera i{position:absolute;right:8px;top:4px;width:20px;height:11px;border:2px solid #938775;border-radius:3px;background:#eee3c8}
