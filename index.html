@@ -472,6 +472,33 @@ if ('IntersectionObserver' in window) {
 <script>
 {
  const song = document.getElementById('invitationMusic');
+ const playlist = [
+  'janam-janam.mp3',
+  'tribute_to_srk.mov'
+];
+
+const lastSongKey = 'chirag-debalina:lastSong';
+let lastSong = null;
+
+try {
+  lastSong = localStorage.getItem(lastSongKey);
+} catch {
+  // The browser may have disabled storage.
+}
+
+const choices = playlist.filter(filename => filename !== lastSong);
+const pool = choices.length ? choices : playlist;
+const selectedSong = pool[Math.floor(Math.random() * pool.length)];
+
+song.src = selectedSong;
+
+song.addEventListener('playing', () => {
+  try {
+    localStorage.setItem(lastSongKey, selectedSong);
+  } catch {
+    // Music still plays when storage is unavailable.
+  }
+}, { once: true });
  const toggle = document.getElementById('musicToggle');
  let pausedByGuest = false;
  function playMusic() { song.play().catch(() => {}); }
