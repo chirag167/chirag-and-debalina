@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chirag &amp; Debalina · Wedding invitation</title>
+  <meta property="og:title" content="Chirag &amp; Debalina · Wedding invitation">
+  <meta property="og:image" content="https://chirag167.github.io/chirag-and-debalina/invitation-preview.jpg">
+  <noscript><meta http-equiv="refresh" content="0;url=./"></noscript>
+  <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#401427;color:#ffe1ac;font:1.2rem Georgia,serif;text-align:center}a{color:inherit}</style>
+</head>
+<body>
+  <p>Opening Chirag &amp; Debalina’s invitation…<br><br><a href="./">Open invitation on GitHub Pages</a></p>
+  <script>
+    async function openInvitation() {
+      const primary = 'https://chirag-debalina.netlify.app/';
+      let destination = new URL('./', location.href);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3000);
+      try {
+        const response = await fetch(primary, {
+          method: 'HEAD', cache: 'no-store', credentials: 'omit',
+          redirect: 'error', signal: controller.signal
+        });
+        if (response.ok && response.headers.get('X-Wedding-Invitation') === 'ready') {
+          destination = new URL(primary);
+        }
+      } catch {
+        // Keep the GitHub copy when Netlify is unreachable or the check times out.
+      } finally {
+        clearTimeout(timer);
+      }
+      destination.search = location.search;
+      destination.hash = location.hash;
+      location.replace(destination.href);
+    }
+    openInvitation();
+  </script>
+</body>
+</html>
